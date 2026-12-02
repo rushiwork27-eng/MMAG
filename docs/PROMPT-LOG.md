@@ -6,12 +6,98 @@ Every prompt, the approach taken, what went wrong, and what was delivered. Newes
 
 | Version | Date | Prompt in one line | Zip |
 |---|---|---|---|
+| v3.0 | 2 Dec 2026 | Build the "A Universe in Motion" website: GSAP + Three.js, every motion with a purpose, no eyebrows | [`mmag-website-v3.0.zip`](../releases/mmag-website-v3.0.zip) |
 | — | 25 Nov 2026 | Run the website on localhost | — (no site change) |
 | v2.0 | 25 Nov 2026 | Use the website's real images and logo; keep all layouts and 3D | [`mmag-website-v2.0.zip`](../releases/mmag-website-v2.0.zip) |
 | v1.0 | 25 Nov 2026 | Build the website: 3D in every section, one horizontal scroll, the live site's forms | [`mmag-website-v1.0.zip`](../releases/mmag-website-v1.0.zip) |
 | — | 25 Nov 2026 | Decide flow and pages (site plan) | — |
 | — | 25 Nov 2026 | Merge the older zip scrape | — |
 | — | 24 Nov 2026 | Scrape and evaluate mmag.in | — |
+
+---
+
+## v3.0 · 2 Dec 2026 · "A Universe in Motion" build
+
+**Prompt**
+
+> Start building the website. Install GSAP and other things. Use Three.js. - Keep all animations, visuals, transitions, and sectional transitions in the theme and of a similar taste. Everything should have a meaning and purpose. No unnecessary Eyebrows.
+
+**Approach**
+
+1. **New build, new folder.** `universe/` holds v3. `website/` (v1/v2) is left untouched for comparison.
+   - All copy lives in `universe/build/content.py`.
+   - `build.py` writes 18 static pages to `universe/dist/`.
+   - `make_release.sh` zips a release.
+2. **Stack.**
+   - Plain HTML, CSS and JS modules; no framework.
+   - Three.js 0.187.0 from jsDelivr through an import map.
+   - GSAP 3.15.1 served locally: core, ScrollTrigger, SplitText, CustomEase and Flip.
+3. **One meaning system, used everywhere.** Every motion maps to the concept:
+   - The faceless figure is the client's brand (matte, turning gold once aligned).
+   - Four glass spheres are Design, Technology, Story and Performance, outer to inner. They orbit at Kepler speeds.
+   - Strategy is the invisible gravity, shown only as a pulse.
+   - Purple lines are MMAG's paths, and the yellow line is momentum.
+4. **Home is one scroll film.** A fixed canvas and one master timeline are scrubbed by the scroll. The sequence:
+   1. Shards around the brand.
+   2. The map.
+   3. Gravity pulls the shards into four spheres.
+   4. Each sphere comes close and "opens up" into real work.
+   5. The spheres align, and results appear beside them.
+   6. The system travels along the yellow path.
+   7. Proof, team and the brief.
+5. **Chapters.** Gravity, the four orbit pages, Work (with filters), seven case studies, Momentum (retainers), About and Contact. Each has a small 3D hero framed for that chapter.
+6. **Transitions with meaning.**
+   - A yellow square carries you between pages and lands in the nav logo.
+   - The chapters menu is a live orbit map.
+   - The first visit shows a loader with an honest load count.
+   - Sending the brief turns the figure gold and pulls its pieces into orbit.
+7. **No eyebrows.** Chapter labels moved into the nav and menu. No small label sits above a heading anywhere.
+
+**Challenges and fixes**
+
+| Problem | Fix |
+|---|---|
+| Panel text sat on top of orbit lines and a huge figure | New camera pose for each sphere (camera outside the orbit), orbit lines dimmed, other spheres recede while one is in focus |
+| Result labels overlapped when the spheres aligned | New alignment angles plus vertical collision avoidance |
+| Phone view: the figure sat low and too large | Phone camera pulled back and lifted |
+| SplitText line masks cut off descenders (g, y, p) | Padding added to the mask wrappers |
+| A white glow appeared where text backings crossed the yellow path | Removed the backings |
+| The yellow nav button vanished over the yellow path | Added an ink inner ring |
+| No-WebGL fallback hid the film's words | CSS override shows every word on the poster |
+| Reduced motion still showed a faint gravity ring | The pulse now fades out fully |
+
+**Output**
+
+| Item | Value |
+|---|---|
+| Zip | `releases/mmag-website-v3.0.zip` (2.6 MB, 129 files; `index.html` at the root) |
+| Pages | 18: home, Gravity, Design, Technology, Story, Performance, Work, 7 case studies, Momentum, About, Contact, 404 |
+| Checked | Home film at 1440×900 and 390×844 at every section; every chapter and case page at 1440; key pages at 390; reduced motion; no-WebGL |
+| Fallbacks | Reduced motion shows one still for each section. With no WebGL, a poster rendered from the 3D scene shows instead. |
+| SEO | Titles and descriptions, OG image, Organization schema, sitemap, robots, redirects for old URLs (`_redirects` and `.htaccess`) |
+
+**Assumptions taken (flag if wrong)**
+
+- The logo is the MM/AG tile from the live site.
+- The figure is real-time 3D until the frame sequences from the asset list exist.
+- The form opens the visitor's email app until `FORM_ENDPOINT` is set.
+- GA4 `G-9WNY7XF2FT` loads only on mmag.in.
+- The posters and the share image are rendered from the live 3D scene.
+- The design-taste skill was set aside: its rules (no 3D on a service site, one section per screen) conflict with this brief.
+- Every number and quote is verbatim from mmag.in's case studies and testimonials. Nothing new was written as a result.
+
+**Needs action before going live**
+
+1. Fill the 34 `[TBD]` marks (yellow on the page):
+   - reply time
+   - team members to show
+   - Momentum onboarding, ownership and FAQ
+   - privacy link
+   - "What happened next" for each case
+2. Sign off the new structural copy (listed in `universe/README.md`).
+3. Confirm client logo usage rights.
+4. Set `FORM_ENDPOINT`.
+5. Optional real assets: orbit videos, case hero images and the figure's frame sequence. They drop in without code changes, except the figure frames.
 
 ---
 

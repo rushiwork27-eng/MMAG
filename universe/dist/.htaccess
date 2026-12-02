@@ -1,0 +1,7 @@
+# Apache / LiteSpeed
+ErrorDocument 404 /404.html
+Redirect 301 /mmag-portfolio/ /case-studies/
+Redirect 301 /website-portfolio/ /design/
+Redirect 301 /under-development/ /
+Redirect 301 /hello-world/ /
+Redirect 301 /case-studies/zendale/ /case-studies/
